@@ -1,0 +1,20 @@
+# https://www.artillery.io/docs/reference/test-script
+config:
+  target: "{{ $env.API_BASE_URL }}"
+  plugin:
+    metrics-by-endpoint: {}
+  phases:
+    - duration: 1 # 1秒だけテスト
+      arrivalCount: 10 # 1秒に投入する仮想ユーザー数
+  payload:
+    - path: "{{ $env.CSV_PATH }}"
+      fields:
+        - user
+      order: sequence
+scenarios:
+  - flow:
+      - post:
+          url: "/"
+          name: "[ POST ] /" # レポートに出すラベル
+          json:
+            data: "{{ user }}"
